@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasha Ardavan Mukti — Fullstack Web Developer</title>
+  <style>
+    /* ================================
+       1. VARIABEL TEMA (PUTIH-HIJAU & HITAM-BIRU)
+       ================================ */
+    :root {
+      --bg-main: #ffffff;
+      --bg-tint: #f3faf6;
+      --bg-card: #ffffff;
+      --bg-tag: #f5fbf7;
+      --bg-input: #ffffff;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: #dcece3;
+      --border-strong: #bde0cb;
+
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: #e6f9ef;
+      --accent-text: #047857;
+      --accent-btn-text: #052e16;
+      --photo-glow: 0 12px 36px rgba(16, 185, 129, 0.18);
+
+      --error-color: #dc2626;
+      --error-bg: #fef2f2;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #070b12;
+      --bg-tint: #0b121e;
+      --bg-card: #101927;
+      --bg-tag: #152133;
+      --bg-input: #0b121e;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --border-subtle: #1e293b;
+      --border-strong: #27405c;
+
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --accent-text: #38bdf8;
+      --accent-btn-text: #031525;
+      --photo-glow: 0 12px 40px rgba(14, 165, 233, 0.22);
+
+      --error-color: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.1);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================================
+       2. RESET & GAYA DASAR
+       ================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-band {
+      padding: 68px 0;
+      border-top: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .section-band--tinted {
+      background-color: var(--bg-tint);
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    /* ================================
+       3. TOMBOL DARK MODE TOGGLE
+       ================================ */
+    .theme-bar {
+      padding: 22px 0 0;
+    }
+
+    .theme-bar__inner {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ================================
+       4. HERO (SPLIT + FOTO)
+       ================================ */
+    .hero {
+      padding: 44px 0 72px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero__badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .hero__name {
+      font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero__tagline {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hero__photo-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .hero__photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      padding: 6px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--photo-glow);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero__photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 14px;
+    }
+
+    .hero__gojo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 14px;
+    }
+
+    /* ================================
+       5. ABOUT (3 KALIMAT)
+       ================================ */
+    .about__layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about__layout .section-title {
+      margin-bottom: 0;
+    }
+
+    .about__text {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ================================
+       6. SKILLS (TAG PER KATEGORI)
+       ================================ */
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .skill-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .skill-tag {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background-color: var(--bg-tag);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* ================================
+       7. PROJECTS (GRID 2 KARTU)
+       ================================ */
+    .projects__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card__title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card__stack {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 12px;
+    }
+
+    .project-card__desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .project-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .project-card__link:hover {
+      text-decoration: underline;
+    }
+
+    /* ================================
+       8. CONTACT (WA + LINKEDIN + GITHUB + FORM)
+       ================================ */
+    .contact__layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact__intro {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .contact__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: var(--accent-btn-text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      transform: translateY(-1px);
+    }
+
+    .social-link svg,
+    .btn-wa svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-form__group {
+      margin-bottom: 18px;
+    }
+
+    .contact-form__label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .contact-form__input,
+    .contact-form__textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form__textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .contact-form__input:focus,
+    .contact-form__textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .contact-form__input.is-invalid,
+    .contact-form__textarea.is-invalid {
+      border-color: var(--error-color);
+      background-color: var(--error-bg);
+    }
+
+    .contact-form__error {
+      min-height: 18px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--error-color);
+    }
+
+    .contact-form__submit {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: var(--accent-btn-text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .contact-form__submit:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================================
+       9. RESPONSIF LAYAR KECIL
+       ================================ */
+    @media (max-width: 768px) {
+      .section-band {
+        padding: 48px 0;
+      }
+
+      .hero {
+        padding: 28px 0 52px;
+      }
+
+      .hero__grid,
+      .about__layout,
+      .skills__grid,
+      .projects__grid,
+      .contact__layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero__photo-wrap {
+        max-width: 440px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOMBOL DARK MODE TOGGLE -->
+  <div class="theme-bar">
+    <div class="container theme-bar__inner">
+      <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Ganti tema tampilan">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO (SPLIT + FOTO) -->
+    <section class="hero" aria-label="Perkenalan Utama">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            <span>Fullstack web developer</span>
+          </div>
+          <h1 class="hero__name">Pasha Ardavan Mukti</h1>
+          <p class="hero__tagline">Always learn</p>
+        </div>
+
+        <div class="hero__photo-wrap">
+          <div class="hero__photo-frame">
+            <img src="profile.jpg" alt="Foto profil Pasha Ardavan Mukti" class="hero__photo">
+          </div>
+          <div class="hero__photo-frame">
+            <img id="gojoImage" src="gojo-light.png" alt="Karakter Gojo pixel 3D" class="hero__gojo">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT (3 KALIMAT) -->
+    <section class="section-band section-band--tinted" aria-labelledby="aboutTitle">
+      <div class="container about__layout">
+        <div>
+          <span class="section-eyebrow">01 / About</span>
+          <h2 id="aboutTitle" class="section-title">Tentang Saya</h2>
+        </div>
+        <p class="about__text">
+          Saya adalah mahasiswa S1 Sistem Informasi Universitas Terbuka yang sedang belajar dan meniti karier untuk menjadi freelancer di bidang Full Stack Web Development. Saya terbiasa membangun antarmuka web yang rapi menggunakan HTML, CSS, Flexbox, JavaScript, dan React, serta terus memperdalam pengembangan sisi server dengan Node.js dan Python. Dengan semangat "Always learn", saya terbuka untuk kesempatan kerja sama proyek freelance maupun posisi developer pemula guna menghadirkan solusi web yang fungsional dan mudah digunakan.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS (TAG PER KATEGORI) -->
+    <section class="section-band" aria-labelledby="skillsTitle">
+      <div class="container">
+        <span class="section-eyebrow">02 / Skills</span>
+        <h2 id="skillsTitle" class="section-title">Keahlian per Kategori</h2>
+
+        <div class="skills__grid">
+          <div class="skill-card">
+            <h3 class="skill-card__title">Front end</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">HTML</li>
+              <li class="skill-tag">Javascript</li>
+              <li class="skill-tag">CSS</li>
+              <li class="skill-tag">Flexbox</li>
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">React</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-card__title">Backend</h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Node JS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS (GRID 2 KARTU) -->
+    <section class="section-band section-band--tinted" aria-labelledby="projectsTitle">
+      <div class="container">
+        <span class="section-eyebrow">03 / Projects</span>
+        <h2 id="projectsTitle" class="section-title">Proyek Pilihan</h2>
+
+        <div class="projects__grid">
+          <article class="project-card">
+            <h3 class="project-card__title">Web kota sidoarjo</h3>
+            <p class="project-card__stack">HTML • Flexbox • CSS</p>
+            <p class="project-card__desc">Kabupaten sidoarjo berada di Jawa Timur</p>
+            <a class="project-card__link" href="https://sidoarjo-project-web.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Kunjungi Proyek ↗
+            </a>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-card__title">Web loque</h3>
+            <p class="project-card__stack">HTML • CSS • React • Javascript • Nodejs</p>
+            <p class="project-card__desc">brand umkm parfum</p>
+            <a class="project-card__link" href="https://loque-parfum-umkm-fashion.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Kunjungi Proyek ↗
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT (TOMBOL WA + LINKEDIN + GITHUB + FORM KE WA) -->
+    <section class="section-band" aria-labelledby="contactTitle">
+      <div class="container contact__layout">
+        <div>
+          <span class="section-eyebrow">04 / Contact</span>
+          <h2 id="contactTitle" class="section-title">Hubungi Saya</h2>
+          <p class="contact__intro">
+            Tertarik berdiskusi mengenai lowongan Fullstack Web Developer atau kebutuhan proyek website? Silakan hubungi langsung melalui tombol atau form di samping.
+          </p>
+
+          <div class="contact__actions">
+            <a class="btn-wa" href="https://wa.me/6285180981598" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.96-4.4-.15-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.48-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a class="social-link" href="https://www.linkedin.com/in/pashaardavanmukti/" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn Pasha Ardavan Mukti">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a class="social-link" href="https://github.com/Vanzeroxt7" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub Vanzeroxt7">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="waContactForm" class="contact-form" novalidate>
+          <div class="contact-form__group">
+            <label for="senderName" class="contact-form__label">Nama</label>
+            <input
+              type="text"
+              id="senderName"
+              name="nama"
+              class="contact-form__input"
+              placeholder="Masukkan nama Anda"
+            >
+            <p id="nameError" class="contact-form__error" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-form__group">
+            <label for="senderMessage" class="contact-form__label">Pesan</label>
+            <textarea
+              id="senderMessage"
+              name="pesan"
+              class="contact-form__textarea"
+              placeholder="Tulis pesan atau keperluan proyek Anda"
+            ></textarea>
+            <p id="messageError" class="contact-form__error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" id="sendWaBtn" class="contact-form__submit">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Dark Mode Toggle (Putih-Hijau <-> Hitam-Biru)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    const themeIcon = document.getElementById("themeIcon");
+    const gojoImage = document.getElementById("gojoImage");
+
+    const sunSvgPath =
+      '<circle cx="12" cy="12" r="4"></circle>' +
+      '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+    const moonSvgPath =
+      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+    themeToggle.addEventListener("click", function () {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.setAttribute("aria-pressed", "false");
+        themeLabel.textContent = "Light";
+        themeIcon.innerHTML = sunSvgPath;
+        gojoImage.src = "gojo-light.png";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggle.setAttribute("aria-pressed", "true");
+        themeLabel.textContent = "Dark";
+        themeIcon.innerHTML = moonSvgPath;
+        gojoImage.src = "gojo-dark.png";
+      }
+    });
+
+    // 2. Form ke WhatsApp (JavaScript murni)
+    const waContactForm = document.getElementById("waContactForm");
+    const senderNameInput = document.getElementById("senderName");
+    const senderMessageInput = document.getElementById("senderMessage");
+    const nameError = document.getElementById("nameError");
+    const messageError = document.getElementById("messageError");
+
+    function clearFieldError(inputEl, errorEl) {
+      inputEl.classList.remove("is-invalid");
+      errorEl.textContent = "";
+    }
+
+    senderNameInput.addEventListener("input", function () {
+      if (senderNameInput.value.trim() !== "") {
+        clearFieldError(senderNameInput, nameError);
+      }
+    });
+
+    senderMessageInput.addEventListener("input", function () {
+      if (senderMessageInput.value.trim() !== "") {
+        clearFieldError(senderMessageInput, messageError);
+      }
+    });
+
+    waContactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nama = senderNameInput.value.trim();
+      const pesan = senderMessageInput.value.trim();
+      let hasError = false;
+
+      clearFieldError(senderNameInput, nameError);
+      clearFieldError(senderMessageInput, messageError);
+
+      // Langkah 1: Cek nama dan pesan tidak kosong
+      if (nama === "") {
+        senderNameInput.classList.add("is-invalid");
+        nameError.textContent = "Nama wajib diisi.";
+        hasError = true;
+      }
+
+      if (pesan === "") {
+        senderMessageInput.classList.add("is-invalid");
+        messageError.textContent = "Pesan wajib diisi.";
+        hasError = true;
+      }
+
+      if (hasError) {
+        return;
+      }
+
+      // Langkah 2: Susun teks sesuai format
+      const teksPesan = "Halo, saya " + nama + ". " + pesan;
+
+      // Langkah 3: Encode teks dengan encodeURIComponent
+      const teksEncoded = encodeURIComponent(teksPesan);
+
+      // Langkah 4: Buka wa.me/6285180981598 di tab baru
+      const urlWhatsApp = "https://wa.me/6285180981598?text=" + teksEncoded;
+      window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
